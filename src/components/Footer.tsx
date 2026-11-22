@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { personalInfo } from "@/data/portfolioData";
 import { Mail, ArrowUp, Terminal } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
+import { GithubIcon, LinkedinIcon, WhatsAppIcon } from "@/components/SocialIcons";
 
 export default function Footer() {
   const [year, setYear] = useState(2026);
@@ -56,6 +56,17 @@ export default function Footer() {
               aria-label="LinkedIn Profile"
             >
               <LinkedinIcon className="w-4 h-4 text-[#0077b5]" />
+            </a>
+
+            <a
+              href="https://wa.me/919895236356"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:text-emerald-500 transition-colors"
+              aria-label="WhatsApp (+91 9895 236 356)"
+              title="Chat on WhatsApp (+91 9895 236 356)"
+            >
+              <WhatsAppIcon className="w-4 h-4 text-emerald-500" />
             </a>
 
             <a

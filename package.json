@@ -4,12 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/generate-resume-pdf.mjs",
     "build": "next build",
     "start": "next start",
+    "generate:pdf": "node scripts/generate-resume-pdf.mjs",
     "lint": "eslint"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",
+    "jspdf": "^4.2.1",
     "lucide-react": "^1.74.0",
     "next": "16.4.6",
     "react": "19.3.0",

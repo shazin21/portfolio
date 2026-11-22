@@ -26,6 +26,11 @@ export const personalInfo = {
   contactDescription:
     "I'm open to opportunities in AI Engineering,Data Engineering, Generative AI, LLM applications, AI research, and applied machine learning. If you're building something interesting or looking for someone with hands-on AI experience, let's connect.",
   email: "shazinansari1@gmail.com",
+  phoneUAE: "+971 50 396 0753",
+  phoneUAERaw: "+971503960753",
+  phoneIndia: "+91 9895 236 356",
+  phoneIndiaRaw: "+919895236356",
+  whatsappUrl: "https://wa.me/919895236356",
   linkedinUrl: "https://www.linkedin.com/in/shazinansari",
   githubUrl: "https://github.com/shazin21",
   location: "Open to opportunities in UAE, India, and internationally.",

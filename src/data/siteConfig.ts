@@ -32,6 +32,7 @@ export const siteConfig = {
   socials: {
     github: "https://github.com/shazin21",
     linkedin: "https://www.linkedin.com/in/shazinansari",
+    whatsapp: "https://wa.me/919895236356",
     email: "shazinansari1@gmail.com",
   },
   location: "Open to opportunities in UAE, India, and internationally",
@@ -46,7 +47,8 @@ export function generatePersonSchema() {
     description:
       "AI Engineer focused on Generative AI, Large Language Models, Retrieval-Augmented Generation, and intelligent AI applications.",
     url: siteConfig.url,
-    sameAs: [siteConfig.socials.linkedin, siteConfig.socials.github],
+    telephone: ["+971 50 396 0753", "+91 9895 236 356"],
+    sameAs: [siteConfig.socials.linkedin, siteConfig.socials.github, siteConfig.socials.whatsapp],
     knowsAbout: [
       "Artificial Intelligence",
       "Generative AI",

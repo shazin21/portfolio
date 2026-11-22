@@ -39,6 +39,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 SHAZIN ANSARI
 AI Engineer | Generative AI | LLM Applications | RAG | AI Research
 Email: ${personalInfo.email}
+UAE: ${personalInfo.phoneUAE}  |  India (WhatsApp): ${personalInfo.phoneIndia}
 LinkedIn: ${personalInfo.linkedinUrl}
 GitHub: ${personalInfo.githubUrl}
 Location: ${personalInfo.location}
@@ -145,71 +146,14 @@ ${skillCategories
               <span>Print</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                const text = `
-SHAZIN ANSARI
-AI Engineer | Generative AI | LLM Applications | RAG | AI Research
-Email: ${personalInfo.email}
-LinkedIn: ${personalInfo.linkedinUrl}
-GitHub: ${personalInfo.githubUrl}
-Location: ${personalInfo.location}
-
-PROFESSIONAL SUMMARY
-${personalInfo.aboutParagraphs.join("\n\n")}
-
-EXPERIENCE
-${experiences
-  .map(
-    (exp) => `
-${exp.position}
-${exp.company} (${exp.clientEngagement}) — ${exp.location}
-Duration: ${exp.duration}
-Summary: ${exp.description}
-Responsibilities:
-${exp.responsibilities.map((r) => `- ${r}`).join("\n")}
-`
-  )
-  .join("\n")}
-
-EDUCATION
-${educationInfo.degree}
-${educationInfo.institution} (${educationInfo.university})
-Period: ${educationInfo.period} | CGPA: ${educationInfo.cgpa}
-
-KEY PROJECTS
-${projects
-  .map(
-    (p) => `
-* ${p.name} (${p.category})
-  ${p.description}
-  Key Technologies: ${p.technologies.join(", ")}
-`
-  )
-  .join("\n")}
-
-TECHNICAL SKILLS
-${skillCategories
-  .map((cat) => `${cat.title}: ${cat.skills.join(", ")}`)
-  .join("\n")}
-                `.trim();
-
-                const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement("a");
-                a.href = url;
-                a.download = "Shazin_Ansari_AI_Engineer_Resume.txt";
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-              }}
+            <a
+              href="/Shazin_Ansari_AI_Engineer_Resume.pdf"
+              download="Shazin_Ansari_AI_Engineer_Resume.pdf"
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:opacity-95 shadow-md shadow-cyan-500/20 transition-all cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Download File</span>
-            </button>
+              <span>Download PDF</span>
+            </a>
 
             <button
               type="button"
@@ -230,6 +174,10 @@ ${skillCategories
             <p className="text-cyan-400 font-medium">{personalInfo.role} – {personalInfo.specialties}</p>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400 pt-1 font-mono">
               <span>Email: {personalInfo.email}</span>
+              <span>•</span>
+              <span className="text-emerald-400">UAE: {personalInfo.phoneUAE}</span>
+              <span>•</span>
+              <span className="text-emerald-400">WhatsApp (India): {personalInfo.phoneIndia}</span>
               <span>•</span>
               <span>LinkedIn: {personalInfo.linkedinUrl}</span>
               <span>•</span>

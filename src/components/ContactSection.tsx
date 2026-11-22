@@ -5,6 +5,7 @@ import { personalInfo } from "@/data/portfolioData";
 import {
   Send,
   Mail,
+  Phone,
   MapPin,
   Check,
   Copy,
@@ -13,7 +14,7 @@ import {
   ExternalLink,
   ArrowRight,
 } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
+import { GithubIcon, LinkedinIcon, WhatsAppIcon } from "@/components/SocialIcons";
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -23,6 +24,8 @@ export default function ContactSection() {
     message: "",
   });
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedUAE, setCopiedUAE] = useState(false);
+  const [copiedIndia, setCopiedIndia] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -30,6 +33,18 @@ export default function ContactSection() {
     navigator.clipboard.writeText(personalInfo.email);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
+  };
+
+  const handleCopyUAE = () => {
+    navigator.clipboard.writeText(personalInfo.phoneUAERaw);
+    setCopiedUAE(true);
+    setTimeout(() => setCopiedUAE(false), 2500);
+  };
+
+  const handleCopyIndia = () => {
+    navigator.clipboard.writeText(personalInfo.phoneIndiaRaw);
+    setCopiedIndia(true);
+    setTimeout(() => setCopiedIndia(false), 2500);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -76,6 +91,102 @@ export default function ContactSection() {
 
             {/* Direct Contact Cards */}
             <div className="space-y-3 pt-2">
+              {/* UAE Phone Card */}
+              <div className="p-4 rounded-xl card-glass border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10131c] flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] font-mono text-slate-400 uppercase">
+                        UAE Phone
+                      </span>
+                      <span className="text-[10px] font-mono font-semibold px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                        Dubai
+                      </span>
+                    </div>
+                    <a
+                      href={`tel:${personalInfo.phoneUAERaw}`}
+                      className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white hover:text-emerald-500 transition-colors tracking-wide"
+                    >
+                      {personalInfo.phoneUAE}
+                    </a>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopyUAE}
+                  className="p-2 rounded-lg border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 text-slate-500 hover:text-emerald-500 transition-all"
+                  title="Copy UAE phone number"
+                  aria-label="Copy UAE phone number"
+                >
+                  {copiedUAE ? (
+                    <Check className="w-4 h-4 text-emerald-400" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+
+              {/* India Phone & WhatsApp Card */}
+              <div className="p-4 rounded-xl card-glass border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10131c] flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+                    <WhatsAppIcon className="w-4 h-4 text-emerald-500" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] font-mono text-slate-400 uppercase">
+                        India Phone
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                        <WhatsAppIcon className="w-2.5 h-2.5 text-emerald-500" />
+                        WhatsApp Number
+                      </span>
+                    </div>
+                    <a
+                      href="https://wa.me/919895236356"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white hover:text-emerald-500 transition-colors tracking-wide"
+                      title="Open WhatsApp chat with Shazin (+91 9895 236 356)"
+                    >
+                      {personalInfo.phoneIndia}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <a
+                    href="https://wa.me/919895236356"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 transition-all flex items-center gap-1 text-xs font-medium"
+                    title="Chat on WhatsApp"
+                    aria-label="Chat on WhatsApp"
+                  >
+                    <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-500" />
+                    <span className="hidden sm:inline">WhatsApp</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyIndia}
+                    className="p-2 rounded-lg border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 text-slate-500 hover:text-emerald-500 transition-all"
+                    title="Copy WhatsApp / India phone number"
+                    aria-label="Copy WhatsApp / India phone number"
+                  >
+                    {copiedIndia ? (
+                      <Check className="w-4 h-4 text-emerald-400" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
               {/* Email Card with Copy button */}
               <div className="p-4 rounded-xl card-glass border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10131c] flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -112,7 +223,7 @@ export default function ContactSection() {
 
               {/* Location Card */}
               <div className="p-4 rounded-xl card-glass border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10131c] flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+                <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-500">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>

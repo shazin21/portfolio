@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowDown, FileText, Send, Sparkles, Terminal, CheckCircle2 } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
+import { GithubIcon, LinkedinIcon, WhatsAppIcon } from "@/components/SocialIcons";
 import { personalInfo } from "@/data/portfolioData";
 import HeroNetworkCanvas from "./HeroNetworkCanvas";
 
@@ -112,6 +112,18 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
                 >
                   <LinkedinIcon className="w-4 h-4 text-[#0077b5]" />
                   <span className="text-xs font-mono">LinkedIn</span>
+                </a>
+
+                <a
+                  href={personalInfo.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 p-2 rounded-lg border border-slate-300 dark:border-white/10 bg-white/60 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"
+                  aria-label="Chat with Shazin on WhatsApp"
+                  title="WhatsApp: +91 9895 236 356"
+                >
+                  <WhatsAppIcon className="w-4 h-4 text-emerald-500" />
+                  <span className="text-xs font-mono">WhatsApp</span>
                 </a>
               </div>
 
