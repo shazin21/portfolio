@@ -59,12 +59,12 @@ export default function Footer() {
             </a>
 
             <a
-              href="https://wa.me/919895236356"
+              href={personalInfo.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:text-emerald-500 transition-colors"
-              aria-label="WhatsApp (+91 9895 236 356)"
-              title="Chat on WhatsApp (+91 9895 236 356)"
+              aria-label={`WhatsApp (${personalInfo.phoneUAE})`}
+              title={`Chat on WhatsApp (${personalInfo.phoneUAE})`}
             >
               <WhatsAppIcon className="w-4 h-4 text-emerald-500" />
             </a>

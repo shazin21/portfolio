@@ -21,7 +21,7 @@ export default function ExperienceSection() {
             Professional Experience
           </h2>
           <p className="text-base text-slate-600 dark:text-slate-400">
-            Hands-on technical research, prompt engineering, and LLM output evaluation.
+            Production RAG systems, agentic AI red-teaming, LLM evaluation, and applied machine learning.
           </p>
         </div>
 

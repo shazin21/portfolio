@@ -120,7 +120,7 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 p-2 rounded-lg border border-slate-300 dark:border-white/10 bg-white/60 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"
                   aria-label="Chat with Shazin on WhatsApp"
-                  title="WhatsApp: +91 9895 236 356"
+                  title={`WhatsApp: ${personalInfo.phoneUAE}`}
                 >
                   <WhatsAppIcon className="w-4 h-4 text-emerald-500" />
                   <span className="text-xs font-mono">WhatsApp</span>
@@ -129,7 +129,7 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
 
               <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
                 <Terminal className="w-3.5 h-3.5 text-cyan-400" />
-                <span>LangChain • FAISS • RLHF • FastAPI</span>
+                <span>LangGraph • MCP • RAG • FastAPI</span>
               </div>
             </div>
           </div>

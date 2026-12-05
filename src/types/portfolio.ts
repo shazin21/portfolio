@@ -45,6 +45,13 @@ export interface EducationInfo {
   institution: string;
   university: string;
   period: string;
-  cgpa: string;
+  location: string;
+  cgpa?: string;
   highlights: string[];
+}
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  year: string;
 }

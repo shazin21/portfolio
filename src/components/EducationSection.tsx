@@ -1,7 +1,7 @@
 "use client";
 
-import { educationInfo } from "@/data/portfolioData";
-import { GraduationCap, Award, Calendar, BookOpen, CheckCircle } from "lucide-react";
+import { educationInfo, certifications } from "@/data/portfolioData";
+import { GraduationCap, Award, Calendar, BookOpen, CheckCircle, BadgeCheck } from "lucide-react";
 
 export default function EducationSection() {
   return (
@@ -46,10 +46,12 @@ export default function EducationSection() {
                 <Calendar className="w-3.5 h-3.5 text-cyan-500" />
                 <span>{educationInfo.period}</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                <Award className="w-3.5 h-3.5" />
-                <span>CGPA: {educationInfo.cgpa}</span>
-              </div>
+              {educationInfo.cgpa && (
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                  <Award className="w-3.5 h-3.5" />
+                  <span>CGPA: {educationInfo.cgpa}</span>
+                </div>
+              )}
             </div>
           </div>
 
@@ -71,6 +73,36 @@ export default function EducationSection() {
               ))}
             </div>
           </div>
+
+          {/* Certifications */}
+          {certifications.length > 0 && (
+            <div className="space-y-3 pt-4 border-t border-slate-200 dark:border-white/10">
+              <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                <BadgeCheck className="w-3.5 h-3.5 text-cyan-500" />
+                Certifications
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {certifications.map((cert, idx) => (
+                  <div
+                    key={idx}
+                    className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 flex items-center justify-between gap-3"
+                  >
+                    <div>
+                      <p className="text-xs font-semibold text-slate-900 dark:text-white">
+                        {cert.title}
+                      </p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        {cert.issuer}
+                      </p>
+                    </div>
+                    <span className="text-[11px] font-mono text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded shrink-0">
+                      {cert.year}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

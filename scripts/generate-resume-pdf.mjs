@@ -14,15 +14,15 @@ const doc = new jsPDF({
 
 // A4 dimensions in pt: 595.28 x 841.89
 const pageWidth = 595.28;
-const margin = 40;
+const margin = 34;
 const contentWidth = pageWidth - margin * 2;
 
-let y = 45;
+let y = 34;
 
-function checkPage(neededHeight = 40) {
-  if (y + neededHeight > 800) {
+function checkPage(neededHeight = 30) {
+  if (y + neededHeight > 812) {
     doc.addPage();
-    y = 45;
+    y = 36;
   }
 }
 
@@ -32,244 +32,293 @@ const accentColor = [6, 182, 212]; // Cyan 500
 const subColor = [71, 85, 105]; // Slate 600
 const darkText = [30, 41, 59]; // Slate 800
 
-// Header: Name
+// Header: Name (centered to match resume layout)
 doc.setFont("helvetica", "bold");
-doc.setFontSize(22);
+doc.setFontSize(19);
 doc.setTextColor(...primaryColor);
-doc.text("SHAZIN ANSARI", margin, y);
-y += 18;
+doc.text("SHAZIN ANSARI", pageWidth / 2, y, { align: "center" });
+y += 14;
 
 // Subtitle: Role
 doc.setFont("helvetica", "bold");
-doc.setFontSize(11);
+doc.setFontSize(9.5);
 doc.setTextColor(...accentColor);
-doc.text("AI Engineer | Generative AI | LLM Applications | RAG | AI Research", margin, y);
-y += 16;
+doc.text(
+  "AI Engineer | Agentic AI, LLM Applications & RAG | Python, LangGraph & MCP",
+  pageWidth / 2,
+  y,
+  { align: "center" }
+);
+y += 12;
+
+// Location & Driving License
+doc.setFont("helvetica", "normal");
+doc.setFontSize(8.5);
+doc.setTextColor(...subColor);
+doc.text("Dubai, UAE  |  Driving License: Yes", pageWidth / 2, y, { align: "center" });
+y += 11;
 
 // Contact info line
-doc.setFont("helvetica", "normal");
-doc.setFontSize(9);
-doc.setTextColor(...subColor);
-const contactLine = "Email: shazinansari1@gmail.com  |  UAE: +971 50 396 0753  |  India (WhatsApp): +91 9895 236 356";
-doc.text(contactLine, margin, y);
-y += 13;
-const linksLine = "LinkedIn: linkedin.com/in/shazinansari  |  GitHub: github.com/shazin21  |  Location: Dubai, UAE & India";
-doc.text(linksLine, margin, y);
-y += 14;
+const contactLine =
+  "shazinansari1@gmail.com  |  +971563851299  |  linkedin.com/in/shazinansari  |  github.com/shazin21";
+doc.text(contactLine, pageWidth / 2, y, { align: "center" });
+y += 10;
 
 // Horizontal rule
 doc.setDrawColor(226, 232, 240);
-doc.setLineWidth(1);
+doc.setLineWidth(0.8);
 doc.line(margin, y, pageWidth - margin, y);
-y += 18;
+y += 13;
 
 // Section Helper
 function addSectionHeader(title) {
-  checkPage(30);
+  checkPage(24);
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
+  doc.setFontSize(9.5);
   doc.setTextColor(...primaryColor);
-  doc.text(title.toUpperCase(), margin, y);
-  y += 5;
+  doc.text(title, margin, y);
+  y += 3.5;
   doc.setDrawColor(...accentColor);
-  doc.setLineWidth(1.5);
-  doc.line(margin, y, margin + 80, y);
-  y += 14;
+  doc.setLineWidth(1);
+  doc.line(margin, y, pageWidth - margin, y);
+  y += 11;
 }
 
 // 1. PROFESSIONAL SUMMARY
 addSectionHeader("Professional Summary");
 doc.setFont("helvetica", "normal");
-doc.setFontSize(9);
+doc.setFontSize(8);
 doc.setTextColor(...darkText);
-const summary = "Artificial Intelligence and Data Science engineer with professional experience in production Generative AI, Retrieval-Augmented Generation (RAG), RLHF workflows, prompt engineering, and LLM applications. Hands-on experience developing autonomous agent workflows, evaluating model faithfulness and hallucination rates, and deploying high-throughput AI microservices.";
+const summary =
+  "AI Engineer with 2+ years of experience building production LLM, RAG, and agentic AI applications. Built RAG systems and multi-agent workflows (LangChain, LangGraph) with tool use, Model Context Protocol (MCP), guardrails, and human-in-the-loop review, exposed via FastAPI and integrated with LLM APIs (Anthropic, Groq). Experienced in LLM evaluation and observability (LangSmith, Langfuse, Langtrace) and deployment with Docker, Kubernetes, AWS, and CI/CD. Red-teamed agentic AI outputs for Amazon's Nova Act. Owns delivery end to end, from prototype to deployment and monitoring.";
 const summaryLines = doc.splitTextToSize(summary, contentWidth);
 doc.text(summaryLines, margin, y);
-y += summaryLines.length * 12 + 10;
+y += summaryLines.length * 9.8 + 7;
 
-// 2. EXPERIENCE
-addSectionHeader("Professional Experience");
-
-// Experience 1: Togle Labs
-checkPage(90);
-doc.setFont("helvetica", "bold");
-doc.setFontSize(10.5);
-doc.setTextColor(...primaryColor);
-doc.text("AI Engineer", margin, y);
-
-doc.setFont("helvetica", "normal");
-doc.setFontSize(9);
-doc.setTextColor(...subColor);
-doc.text("August 2026 – Present", pageWidth - margin - doc.getTextWidth("August 2026 – Present"), y);
-y += 13;
-
-doc.setFont("helvetica", "bold");
-doc.setTextColor(...accentColor);
-doc.text("Togle Labs", margin, y);
-doc.setFont("helvetica", "normal");
-doc.setTextColor(...subColor);
-doc.text(" — Dubai, UAE", margin + doc.getTextWidth("Togle Labs"), y);
-y += 14;
-
-const toglePoints = [
-  "Architected and deployed scalable Generative AI and Large Language Model (LLM) applications for enterprise workflows.",
-  "Engineered production Retrieval-Augmented Generation (RAG) systems incorporating dense semantic embeddings, hybrid retrieval, and vector search.",
-  "Developed autonomous agentic workflows utilizing structured tool-calling, multi-step reasoning, and deterministic fallback strategies.",
-  "Designed and implemented comprehensive evaluation frameworks to monitor model faithfulness, retrieval relevance, hallucination rates, and latency.",
-  "Collaborated with cross-functional teams to deploy high-throughput AI microservices using FastAPI and containerized cloud services."
-];
-
-doc.setFont("helvetica", "normal");
-doc.setFontSize(8.5);
-doc.setTextColor(...darkText);
-
-toglePoints.forEach((point) => {
-  checkPage(24);
-  const bullet = "• ";
-  const text = doc.splitTextToSize(point, contentWidth - 14);
-  doc.text(bullet, margin + 4, y);
-  doc.text(text, margin + 14, y);
-  y += text.length * 11 + 3;
-});
-y += 8;
-
-// Experience 2: Keywords Studios
-checkPage(90);
-doc.setFont("helvetica", "bold");
-doc.setFontSize(10.5);
-doc.setTextColor(...primaryColor);
-doc.text("Research Associate – AI / Technical Research Associate – Prompt Engineering", margin, y);
-
-doc.setFont("helvetica", "normal");
-doc.setFontSize(9);
-doc.setTextColor(...subColor);
-doc.text("July 2025 – July 2026", pageWidth - margin - doc.getTextWidth("July 2025 – July 2026"), y);
-y += 13;
-
-doc.setFont("helvetica", "bold");
-doc.setTextColor(...accentColor);
-doc.text("Keywords Studios", margin, y);
-doc.setFont("helvetica", "normal");
-doc.setTextColor(...subColor);
-doc.text(" (Amazon Client Engagement) — Bengaluru, India", margin + doc.getTextWidth("Keywords Studios"), y);
-y += 14;
-
-const keywordsPoints = [
-  "Engineered and experimented with a Retrieval-Augmented Generation (RAG) based chatbot for the client, enabling context-grounded retrieval and reducing hallucinations in domain-specific queries.",
-  "Contributed to AI model enhancement and RLHF-related workflows for large language model outputs.",
-  "Designed structured and chain-of-thought (CoT) prompts for complex reasoning tasks and model response auditing.",
-  "Evaluated AI-generated outputs for relevance, accuracy, safety, and strict instruction adherence.",
-  "Collaborated with researchers and operations to improve dataset consistency and prompt response quality."
-];
-
-doc.setFont("helvetica", "normal");
-doc.setFontSize(8.5);
-doc.setTextColor(...darkText);
-
-keywordsPoints.forEach((point) => {
-  checkPage(24);
-  const bullet = "• ";
-  const text = doc.splitTextToSize(point, contentWidth - 14);
-  doc.text(bullet, margin + 4, y);
-  doc.text(text, margin + 14, y);
-  y += text.length * 11 + 3;
-});
-y += 10;
-
-// 3. TECHNICAL PROJECTS
-addSectionHeader("Technical Projects");
-
-const projectsList = [
-  {
-    name: "DocuMind AI – Intelligent Document Question Answering System",
-    category: "Generative AI | RAG | FastAPI | FAISS | Groq API",
-    desc: "End-to-end RAG system for multi-page PDF document intelligence. Uses Sentence Transformers for dense vector embeddings, FAISS for sub-millisecond retrieval, and Groq API LLM endpoints for context-grounded responses with exact page-level citations and automated faithfulness evaluation endpoints."
-  },
-  {
-    name: "Resume AI – Retrieval-Augmented Resume Question Answering",
-    category: "Generative AI | LangChain | Semantic Search | LangSmith",
-    desc: "Interactive semantic question answering system combining LangChain retrieval chains with FAISS indexing. Integrated LangSmith telemetry for tracing prompt runs, token latency, and hallucination evaluation."
-  },
-  {
-    name: "Detectify – Machine Learning-Based Detection System",
-    category: "Supervised ML | Scikit-learn | Django | MySQL (92% Accuracy)",
-    desc: "Trained a supervised K-Nearest Neighbors classifier achieving 92% validation accuracy. Integrated into a Django web application with MySQL persistence for data logging and user analytics."
-  },
-  {
-    name: "Face Recognition-Based Attendance System",
-    category: "Computer Vision | OpenCV | Haar Cascades | LBPH (≈85% Accuracy)",
-    desc: "Real-time facial detection and recognition pipeline using OpenCV Haar Cascades and Local Binary Patterns Histograms (LBPH) for automated attendance timestamp logging."
-  }
-];
-
-projectsList.forEach((proj) => {
-  checkPage(42);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(9.5);
-  doc.setTextColor(...primaryColor);
-  doc.text(proj.name, margin, y);
-  y += 11;
-
-  doc.setFont("helvetica", "italic");
-  doc.setFontSize(8);
-  doc.setTextColor(...accentColor);
-  doc.text(proj.category, margin, y);
-  y += 10;
-
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(8.5);
-  doc.setTextColor(...darkText);
-  const pLines = doc.splitTextToSize(proj.desc, contentWidth);
-  doc.text(pLines, margin, y);
-  y += pLines.length * 10 + 6;
-});
-y += 6;
-
-// 4. TECHNICAL SKILLS
+// 2. TECHNICAL SKILLS
 addSectionHeader("Technical Skills");
 const skillGroups = [
-  { label: "Generative AI & LLMs", val: "Large Language Models, RAG Architectures, Prompt Engineering, LangChain, RLHF, Embeddings, Faithfulness Eval" },
-  { label: "Programming", val: "Python, SQL, JavaScript, TypeScript" },
-  { label: "AI & Machine Learning", val: "Scikit-learn, Machine Learning, K-Nearest Neighbors, OpenCV, Computer Vision, Model Evaluation" },
-  { label: "Frameworks & Tools", val: "FastAPI, Flask, Django, Streamlit, Next.js, Git, GitHub, LangSmith" },
-  { label: "Databases & Vector DBs", val: "FAISS, Vector Databases, MySQL, SQLite" }
+  {
+    label: "Agentic AI",
+    val: "LangGraph, LangChain, LlamaIndex, AI Agents, Multi-Agent Systems, Tool Use, Model Context Protocol (MCP), Guardrails, Human-in-the-Loop",
+  },
+  {
+    label: "LLMs & RAG",
+    val: "Generative AI, Prompt Engineering, Structured Outputs, RAG Architectures, Embeddings, Vector Search, Hybrid Retrieval, Chunking Strategy, Fine-Tuning, Anthropic (Claude), Llama (Groq, Ollama, vLLM), Hugging Face",
+  },
+  {
+    label: "Evaluation & Observability",
+    val: "LangSmith, Langfuse, Langtrace, LLM Evaluation, Hallucination Detection, Faithfulness Scoring, Latency Benchmarking, Red-Teaming",
+  },
+  {
+    label: "Backend & Cloud",
+    val: "Python, FastAPI, REST APIs, Flask, Django, Node.js, TypeScript, SQL, PostgreSQL, Git, AWS (S3, SQS, RDS), Docker, Kubernetes, CI/CD (GitHub Actions)",
+  },
+  {
+    label: "Data & ML",
+    val: "pgvector, FAISS, Pinecone, ChromaDB, Pandas, NumPy, Apache Spark, scikit-learn, PyTorch, TensorFlow, NLP",
+  },
 ];
 
 skillGroups.forEach((sg) => {
-  checkPage(18);
+  checkPage(16);
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(8.5);
+  doc.setFontSize(7.8);
   doc.setTextColor(...primaryColor);
-  const lbl = `${sg.label}: `;
-  doc.text(lbl, margin, y);
+  const lbl = `• ${sg.label}: `;
+  doc.text(lbl, margin + 2, y);
   const lblWidth = doc.getTextWidth(lbl);
 
   doc.setFont("helvetica", "normal");
   doc.setTextColor(...darkText);
-  const valLines = doc.splitTextToSize(sg.val, contentWidth - lblWidth);
-  doc.text(valLines, margin + lblWidth, y);
-  y += valLines.length * 11 + 2;
+  const valLines = doc.splitTextToSize(sg.val, contentWidth - lblWidth - 4);
+  doc.text(valLines, margin + 2 + lblWidth, y);
+  y += valLines.length * 9.5 + 1.5;
 });
-y += 8;
+y += 6;
+
+// 3. EXPERIENCE
+addSectionHeader("Experience");
+
+const experienceItems = [
+  {
+    title: "AI Engineer",
+    duration: "Jul 2026 – Present",
+    company: "Togle Labs (Remote)",
+    location: "Dubai, UAE",
+    bullets: [
+      "Built and productionized a RAG-based LLM application covering document ingestion, chunking, embeddings, vector search, and grounded answer generation.",
+      "Maintained Langtrace for LLM observability, tracing retrieval and generation calls to diagnose quality regressions, latency, and failures.",
+    ],
+  },
+  {
+    title: "Technical Research Associate – AI",
+    duration: "Oct 2025 – Jun 2026",
+    company: "Keywords Studios (Amazon client)",
+    location: "Bengaluru, India",
+    bullets: [
+      "Worked on a RAG-based chatbot deployed on a web page: retrieval-grounded answers, hallucination and faithfulness checks, and prompt refinement.",
+      "Evaluated and red-teamed agentic AI and multimodal LLM outputs (including Amazon's Nova Act) for task success, grounding, and safety; documented multi-step agent and tool-use failure modes.",
+      "Escalated systematic edge cases to ML engineers; contributed to RLHF-style preference ranking; led task allocation and quality reviews for a team of 4 AI researchers.",
+    ],
+  },
+  {
+    title: "AI Research Associate",
+    duration: "Jul 2025 – Sep 2025",
+    company: "Keywords Studios",
+    location: "Bengaluru, India",
+    bullets: [
+      "Evaluated LLM and multimodal outputs for instruction adherence, factual consistency, and relevance using prompt engineering and error analysis.",
+    ],
+  },
+  {
+    title: "Data Science with AI Intern",
+    duration: "Jun 2024 – May 2025",
+    company: "Loopgen Technologies (formerly Future Optima IT Solutions)",
+    location: "Kochi, India",
+    bullets: [
+      "Built decision tree and random forest classifiers reaching 85%+ accuracy; performed EDA, feature engineering, and cross-validation in Python (Pandas, NumPy, scikit-learn).",
+    ],
+  },
+];
+
+experienceItems.forEach((exp) => {
+  checkPage(36);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8.8);
+  doc.setTextColor(...primaryColor);
+  doc.text(exp.title, margin, y);
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8);
+  doc.setTextColor(...subColor);
+  doc.text(exp.duration, pageWidth - margin, y, { align: "right" });
+  y += 10;
+
+  doc.setFont("helvetica", "italic");
+  doc.setFontSize(8);
+  doc.setTextColor(...accentColor);
+  doc.text(exp.company, margin, y);
+
+  doc.setTextColor(...subColor);
+  doc.text(exp.location, pageWidth - margin, y, { align: "right" });
+  y += 10;
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7.8);
+  doc.setTextColor(...darkText);
+
+  exp.bullets.forEach((point) => {
+    checkPage(16);
+    const text = doc.splitTextToSize(point, contentWidth - 14);
+    doc.text("•", margin + 4, y);
+    doc.text(text, margin + 13, y);
+    y += text.length * 9.5 + 1.5;
+  });
+  y += 4;
+});
+y += 3;
+
+// 4. PROJECTS
+addSectionHeader("Projects");
+
+const projectsList = [
+  {
+    name: "MCP-Enabled Agentic Assistant with Evaluation",
+    tech: "Python, MCP, LangGraph, Claude, Langfuse",
+    bullets: [
+      "Built an MCP server (document search, quote calculation, human approval) consumed by a LangGraph tool-calling agent; added refusal-on-missing-evidence guardrails and a human approval gate for large orders.",
+      "Traced runs in Langfuse and built an evaluation harness measuring pass rate, tool-selection accuracy, and latency.",
+    ],
+  },
+  {
+    name: "DocuMind AI – RAG-Based PDF Q&A Service",
+    tech: "Python, FastAPI, LangChain, LangSmith, pgvector, Streamlit, Docker",
+    bullets: [
+      "Built a LangChain RAG pipeline with pgvector dense retrieval, keyword retrieval with rank fusion, source citations, and insufficient-evidence handling.",
+      "Exposed ingestion, query, and evaluation as FastAPI endpoints with LangSmith tracing; containerised with Docker and added a Streamlit UI.",
+    ],
+  },
+  {
+    name: "Mental Health Support Chatbot",
+    tech: "Flask, NLP, REST API, Python",
+    bullets: [
+      "Deployed an NLP Flask chatbot with semantic intent matching via REST API; 85% query understanding accuracy across 50+ users.",
+    ],
+  },
+  {
+    name: "Multi-Disease Prediction System",
+    tech: "Django, scikit-learn, PyTorch, Python",
+    bullets: [
+      "Built a multi-class disease prediction system with k-fold cross-validation, deployed via Django; 80% accuracy, 80% precision, 88% recall.",
+    ],
+  },
+];
+
+projectsList.forEach((proj) => {
+  checkPage(28);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8.5);
+  doc.setTextColor(...primaryColor);
+  const titleText = `${proj.name} | `;
+  doc.text(titleText, margin, y);
+  const titleWidth = doc.getTextWidth(titleText);
+
+  doc.setFont("helvetica", "italic");
+  doc.setFontSize(8);
+  doc.setTextColor(...accentColor);
+  doc.text(proj.tech, margin + titleWidth, y);
+  y += 10;
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7.8);
+  doc.setTextColor(...darkText);
+
+  proj.bullets.forEach((point) => {
+    checkPage(16);
+    const text = doc.splitTextToSize(point, contentWidth - 14);
+    doc.text("•", margin + 4, y);
+    doc.text(text, margin + 13, y);
+    y += text.length * 9.5 + 1.5;
+  });
+  y += 3;
+});
+y += 3;
 
 // 5. EDUCATION
 addSectionHeader("Education");
-checkPage(35);
+checkPage(24);
 doc.setFont("helvetica", "bold");
-doc.setFontSize(9.5);
-doc.setTextColor(...primaryColor);
-doc.text("Bachelor of Technology – Artificial Intelligence and Data Science", margin, y);
-
-doc.setFont("helvetica", "normal");
-doc.setFontSize(9);
-doc.setTextColor(...subColor);
-doc.text("2020 – 2024", pageWidth - margin - doc.getTextWidth("2020 – 2024"), y);
-y += 12;
-
-doc.setFont("helvetica", "normal");
 doc.setFontSize(8.5);
+doc.setTextColor(...primaryColor);
+doc.text("B.Tech – Artificial Intelligence & Data Science", margin, y);
+
+doc.setFont("helvetica", "bold");
+doc.setFontSize(8);
+doc.setTextColor(...subColor);
+doc.text("2020 – 2024", pageWidth - margin, y, { align: "right" });
+y += 10;
+
+doc.setFont("helvetica", "italic");
+doc.setFontSize(8);
 doc.setTextColor(...darkText);
-doc.text("MES College of Engineering, Kuttippuram (APJ Abdul Kalam Technological University)  |  CGPA: 6.86", margin, y);
+doc.text("MES College of Engineering, Kuttipuram (APJ Abdul Kalam Technological University)", margin, y);
+
+doc.setTextColor(...subColor);
+doc.text("India", pageWidth - margin, y, { align: "right" });
+y += 13;
+
+// 6. CERTIFICATIONS
+addSectionHeader("Certifications");
+checkPage(18);
+doc.setFont("helvetica", "normal");
+doc.setFontSize(8);
+doc.setTextColor(...darkText);
+doc.text(
+  "Generative AI with LangChain & Hugging Face, Udemy (2025)   |   Career Essentials in Generative AI, Microsoft & LinkedIn (2024)",
+  margin,
+  y
+);
 
 // Output to public directory
 const publicDir = path.resolve(__dirname, "..", "public");

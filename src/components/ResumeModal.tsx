@@ -2,7 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { X, Download, Printer, Copy, Check, FileText } from "lucide-react";
-import { personalInfo, experiences, projects, skillCategories, educationInfo } from "@/data/portfolioData";
+import {
+  personalInfo,
+  experiences,
+  projects,
+  skillCategories,
+  educationInfo,
+  certifications,
+} from "@/data/portfolioData";
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -37,50 +44,50 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   const copyPlaintext = () => {
     const text = `
 SHAZIN ANSARI
-AI Engineer | Generative AI | LLM Applications | RAG | AI Research
+${personalInfo.role} | ${personalInfo.specialties}
 Email: ${personalInfo.email}
-UAE: ${personalInfo.phoneUAE}  |  India (WhatsApp): ${personalInfo.phoneIndia}
+Phone / WhatsApp: ${personalInfo.phoneUAE}
 LinkedIn: ${personalInfo.linkedinUrl}
 GitHub: ${personalInfo.githubUrl}
 Location: ${personalInfo.location}
 
 PROFESSIONAL SUMMARY
-${personalInfo.aboutParagraphs.join("\n\n")}
+${personalInfo.resumeSummary}
+
+TECHNICAL SKILLS
+${skillCategories
+  .map((cat) => `${cat.title}: ${cat.skills.join(", ")}`)
+  .join("\n")}
 
 EXPERIENCE
 ${experiences
   .map(
     (exp) => `
 ${exp.position}
-${exp.company} (${exp.clientEngagement}) — ${exp.location}
+${exp.company}${exp.clientEngagement ? ` (${exp.clientEngagement})` : ""} — ${exp.location}
 Duration: ${exp.duration}
-Summary: ${exp.description}
-Responsibilities:
 ${exp.responsibilities.map((r) => `- ${r}`).join("\n")}
+`
+  )
+  .join("\n")}
+
+PROJECTS
+${projects
+  .map(
+    (p) => `
+* ${p.name} (${p.technologies.join(", ")})
+  ${p.description}
 `
   )
   .join("\n")}
 
 EDUCATION
 ${educationInfo.degree}
-${educationInfo.institution} (${educationInfo.university})
-Period: ${educationInfo.period} | CGPA: ${educationInfo.cgpa}
+${educationInfo.institution} (${educationInfo.university}) — ${educationInfo.location}
+Period: ${educationInfo.period}${educationInfo.cgpa ? ` | CGPA: ${educationInfo.cgpa}` : ""}
 
-KEY PROJECTS
-${projects
-  .map(
-    (p) => `
-* ${p.name} (${p.category})
-  ${p.description}
-  Key Technologies: ${p.technologies.join(", ")}
-`
-  )
-  .join("\n")}
-
-TECHNICAL SKILLS
-${skillCategories
-  .map((cat) => `${cat.title}: ${cat.skills.join(", ")}`)
-  .join("\n")}
+CERTIFICATIONS
+${certifications.map((c) => `- ${c.title}, ${c.issuer} (${c.year})`).join("\n")}
     `.trim();
 
     navigator.clipboard.writeText(text);
@@ -111,7 +118,7 @@ ${skillCategories
                 Shazin Ansari – Resume Preview
               </h2>
               <p className="text-xs text-slate-400">
-                AI Engineer • Generative AI & LLM Systems
+                AI Engineer • Agentic AI, LLM Applications &amp; RAG
               </p>
             </div>
           </div>
@@ -175,11 +182,11 @@ ${skillCategories
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400 pt-1 font-mono">
               <span>Email: {personalInfo.email}</span>
               <span>•</span>
-              <span className="text-emerald-400">UAE: {personalInfo.phoneUAE}</span>
-              <span>•</span>
-              <span className="text-emerald-400">WhatsApp (India): {personalInfo.phoneIndia}</span>
+              <span className="text-emerald-400">Phone / WhatsApp: {personalInfo.phoneUAE}</span>
               <span>•</span>
               <span>LinkedIn: {personalInfo.linkedinUrl}</span>
+              <span>•</span>
+              <span>GitHub: {personalInfo.githubUrl}</span>
               <span>•</span>
               <span>Location: {personalInfo.location}</span>
             </div>
@@ -191,7 +198,7 @@ ${skillCategories
               Professional Summary
             </h3>
             <p className="text-slate-300 text-sm leading-relaxed">
-              Artificial Intelligence and Data Science graduate with professional experience in AI model enhancement, RLHF workflows, prompt engineering, and LLM-based applications. Experienced with AI training and evaluation workflows, designing structured prompts, improving model responses, and collaborating on AI product research tasks.
+              {personalInfo.resumeSummary}
             </p>
           </div>
 
@@ -206,14 +213,17 @@ ${skillCategories
                   <div>
                     <h4 className="text-white font-semibold text-base">{exp.position}</h4>
                     <p className="text-slate-300 text-xs font-medium">
-                      {exp.company} <span className="text-cyan-400">({exp.clientEngagement})</span> • {exp.location}
+                      {exp.company}{" "}
+                      {exp.clientEngagement && (
+                        <span className="text-cyan-400">({exp.clientEngagement})</span>
+                      )}{" "}
+                      • {exp.location}
                     </p>
                   </div>
                   <span className="text-xs font-mono text-slate-400 bg-white/5 px-2.5 py-1 rounded-md border border-white/5 self-start sm:self-auto">
                     {exp.duration}
                   </span>
                 </div>
-                <p className="text-slate-300 text-xs italic">{exp.description}</p>
                 <ul className="space-y-1.5 text-xs text-slate-300 list-disc list-inside">
                   {exp.responsibilities.map((r, rIdx) => (
                     <li key={rIdx}>{r}</li>
@@ -234,9 +244,11 @@ ${skillCategories
                 <span className="text-xs font-mono text-slate-400">{educationInfo.period}</span>
               </div>
               <p className="text-xs text-slate-300">
-                {educationInfo.institution} • {educationInfo.university}
+                {educationInfo.institution} • {educationInfo.university} ({educationInfo.location})
               </p>
-              <p className="text-xs text-cyan-400 font-mono">CGPA: {educationInfo.cgpa}</p>
+              {educationInfo.cgpa && (
+                <p className="text-xs text-cyan-400 font-mono">CGPA: {educationInfo.cgpa}</p>
+              )}
             </div>
           </div>
 
@@ -248,7 +260,7 @@ ${skillCategories
             <div className="grid grid-cols-1 gap-3">
               {projects.map((proj) => (
                 <div key={proj.id} className="bg-[#121520] p-4 rounded-xl border border-white/5 space-y-1.5">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h4 className="text-white font-semibold text-sm">{proj.name}</h4>
                     <span className="text-[11px] font-mono text-cyan-400">{proj.category}</span>
                   </div>
@@ -271,6 +283,21 @@ ${skillCategories
                 <div key={idx} className="text-xs">
                   <span className="text-white font-medium">{cat.title}: </span>
                   <span className="text-slate-300">{cat.skills.join(", ")}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Certifications */}
+          <div className="space-y-3">
+            <h3 className="text-xs font-mono uppercase tracking-widest text-cyan-400 font-semibold">
+              Certifications
+            </h3>
+            <div className="space-y-1.5 text-xs text-slate-300">
+              {certifications.map((cert, idx) => (
+                <div key={idx}>
+                  <span className="text-white font-medium">{cert.title}</span>
+                  <span> — {cert.issuer} ({cert.year})</span>
                 </div>
               ))}
             </div>
